@@ -9,6 +9,10 @@
 
 - 返答は必ず日本語で行う
 
+## ファイルの扱い
+
+- task-board の外のファイルは、確認なしに読まない
+
 ## 技術スタック
 
 - React 19(JavaScript / JSX。TypeScript は使わない)
