@@ -1,10 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import TaskForm from './components/TaskForm.jsx'
 import TaskItem from './components/TaskItem.jsx'
 
+// ローカルストレージに保存するときのキー(名前)
+const STORAGE_KEY = 'task-board:tasks'
+
+// 保存済みのタスクを読み込む。データがない、または壊れている場合は空の一覧にする
+function loadTasks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    return Array.isArray(saved) ? saved : []
+  } catch {
+    return []
+  }
+}
+
 // 画面全体を管理する親コンポーネント。タスクの一覧を state として持つ
 function App() {
-  const [tasks, setTasks] = useState([])
+  const [tasks, setTasks] = useState(loadTasks)
+
+  // タスクが変わるたびに保存する
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+  }, [tasks])
 
   const addTask = (title) => {
     setTasks((prev) => [...prev, { id: crypto.randomUUID(), title, done: false }])
