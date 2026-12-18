@@ -16,7 +16,7 @@ function TaskItem({ task, onToggle, onDelete }) {
         onClick={() => onDelete(task.id)}
         aria-label={`「${task.title}」を削除`}
       >
-        削除
+        delete
       </button>
     </li>
   )
