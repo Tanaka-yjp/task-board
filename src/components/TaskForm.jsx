@@ -18,7 +18,7 @@ function TaskForm({ onAdd }) {
         type="text"
         value={title}
         onChange={(event) => setTitle(event.target.value)}
-        placeholder="新しいタスクを入力"
+        placeholder="新しいタスクを入力(Enterでも追加できます)"
         aria-label="新しいタスク"
       />
       <button type="submit">追加</button>
