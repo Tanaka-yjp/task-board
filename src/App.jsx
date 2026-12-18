@@ -42,7 +42,7 @@ function App() {
 
   return (
     <main className="board">
-      <h1>Task Board</h1>
+      <h1>タスクボード</h1>
       <TaskForm onAdd={addTask} />
       {tasks.length === 0 ? (
         <p className="empty">タスクはまだありません。上の欄から追加してください。</p>
